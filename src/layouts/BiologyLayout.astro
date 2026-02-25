@@ -1,0 +1,50 @@
+---
+import '../styles/globals.css';
+
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="tr" class="scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content="9. Sınıf Biyoloji - Yağlar (Lipitler) Konu Anlatımı" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+		<style is:global>
+			:root {
+				--color-pastel-green-light: #e8f5e9;
+				--color-pastel-green-medium: #a5d6a7;
+				--color-pastel-green-dark: #2e7d32;
+				--color-pastel-blue-light: #e3f2fd;
+				--color-pastel-blue-medium: #90caf9;
+				--color-pastel-blue-dark: #1565c0;
+				--color-text-main: #37474f;
+			}
+			body {
+				font-family: 'Nunito', sans-serif;
+				color: var(--color-text-main);
+				background-color: var(--color-pastel-green-light);
+			}
+            /* Override global dark theme if present from globals.css */
+            .bg-complementary {
+                background-color: var(--color-pastel-green-light) !important;
+            }
+            .text-white {
+                color: var(--color-text-main) !important;
+            }
+		</style>
+	</head>
+	<body class="antialiased min-h-screen flex flex-col">
+		<slot />
+	</body>
+</html>
