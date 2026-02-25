@@ -1,19 +1,424 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
+import BiologyLayout from '../layouts/BiologyLayout.astro';
+import ScientificSpotlight from '../components/ScientificSpotlight';
+import Quiz from '../components/Quiz';
+import ProgressBar from '../components/ProgressBar';
 
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
+const title = "9. Sınıf Biyoloji - Dijital Öğrenme Modülü: Yağlar";
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
-</Layout>
+<BiologyLayout title={title}>
+    <!-- Progress Bar (Client-side) -->
+    <ProgressBar client:load />
+
+    <!-- MathJax Configuration -->
+    <script is:inline>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script is:inline id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- Sticky Navigation -->
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur shadow-md border-b border-green-100">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex items-center justify-between h-14">
+                <span class="text-lg font-bold text-green-700 hidden sm:block">🧬 Lipit Modülü</span>
+                <ul class="flex space-x-2 sm:space-x-6 overflow-x-auto w-full sm:w-auto text-sm font-medium text-gray-600 no-scrollbar">
+                    <li><a href="#giris" class="block py-1 px-2 hover:text-green-600 transition whitespace-nowrap">Giriş</a></li>
+                    <li><a href="#yag-asitleri" class="block py-1 px-2 hover:text-green-600 transition whitespace-nowrap">Yağ Asitleri</a></li>
+                    <li><a href="#trigliseritler" class="block py-1 px-2 hover:text-green-600 transition whitespace-nowrap">Trigliseritler</a></li>
+                    <li><a href="#fosfolipitler" class="block py-1 px-2 hover:text-green-600 transition whitespace-nowrap">Fosfolipitler</a></li>
+                    <li><a href="#steroitler" class="block py-1 px-2 hover:text-green-600 transition whitespace-nowrap">Steroitler</a></li>
+                    <li><a href="#laboratuvar" class="block py-1 px-2 text-indigo-600 font-bold hover:text-indigo-800 transition whitespace-nowrap">Laboratuvar</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-4xl space-y-24 scroll-smooth">
+        
+        <!-- Hero / Intro -->
+        <header class="text-center py-16 bg-gradient-to-br from-green-50 via-white to-blue-50 rounded-3xl shadow-sm border border-green-100 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+            <h1 class="text-5xl sm:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-700 to-teal-600 mb-6 drop-shadow-sm">
+                Lipitlerin Gizemli Dünyası
+            </h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                Enerji deposu, yalıtım uzmanı ve hücre zarının mimarı.<br>
+                <span class="text-green-600 font-bold">Hoş geldin, Genç Biyokimyacı!</span>
+            </p>
+        </header>
+
+        <!-- Bölüm 1: Giriş -->
+        <section id="giris" class="scroll-mt-24 relative">
+            <div class="absolute -left-4 top-0 w-1 h-full bg-gradient-to-b from-blue-200 to-transparent hidden md:block rounded-full"></div>
+            <div class="mb-8">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+                    <span class="bg-blue-100 text-blue-600 w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-inner">1</span>
+                    Temel Yapı ve Enerji
+                </h2>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    Lipitler, karbonhidrat ve proteinlerden farklı olarak <strong>polimer değildir</strong>. Yani birbirini tekrar eden küçük birimlerden (monomer) oluşmazlar. Yapılarında temel olarak C, H, O bulunur. Fosfolipitlerde P (Fosfor), bazılarında N (Azot) da bulunabilir.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-start">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-blue-100">
+                    <h3 class="text-xl font-bold text-blue-700 mb-4">Enerji Verimliliği</h3>
+                    <div class="flex items-end gap-4 mb-4">
+                        <div class="text-center flex-1">
+                            <div class="text-3xl font-bold text-gray-800">{'$9 \\text{ kcal/g}$'}</div>
+                            <div class="text-sm text-gray-500">Yağlar</div>
+                            <div class="h-24 bg-blue-100 mt-2 rounded-t-lg relative group">
+                                <div class="absolute bottom-0 w-full bg-blue-500 rounded-t-lg transition-all duration-1000 group-hover:bg-blue-600" style="height: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="text-center flex-1">
+                            <div class="text-3xl font-bold text-gray-800">{'$4 \\text{ kcal/g}$'}</div>
+                            <div class="text-sm text-gray-500">Karbonhidrat</div>
+                            <div class="h-24 bg-gray-100 mt-2 rounded-t-lg relative group">
+                                <div class="absolute bottom-0 w-full bg-gray-400 rounded-t-lg transition-all duration-1000 group-hover:bg-gray-500" style="height: 44%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        Yağlar, aynı miktardaki karbonhidrat ve proteinlere göre yaklaşık <strong>2 kat daha fazla</strong> enerji verir.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-blue-50 p-6 rounded-2xl border border-blue-200">
+                         <div class="font-mono text-sm text-blue-800 mb-2">Atomik Bileşim</div>
+                         <div class="text-2xl font-bold text-gray-800 mb-1">C, H, O, (P, N)</div>
+                    </div>
+                    
+                    <ScientificSpotlight client:load title="Neden En Çok Enerji?" triggerText="Kimyasal Sırrı Keşfet">
+                        <p class="mb-3">
+                            Yağların diğer organik moleküllerden daha fazla enerji vermesinin sebebi, yapılarındaki <strong>Hidrojen (H)</strong> atomu sayısının Karbon (C) ve Oksijen (O) atomlarına oranının çok yüksek olmasıdır.
+                        </p>
+                        <p>
+                            Hücresel solunumda enerji, temel olarak hidrojen atomlarının elektronlarının koparılması (oksidasyon) ile elde edilir. Yağ asitleri, adeta bir "hidrojen deposu" gibidir. Bu da onların <strong>oksidasyon kapasitesini</strong> ve dolayısıyla enerji verimini artırır.
+                        </p>
+                    </ScientificSpotlight>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bölüm 2: Yağ Asitleri -->
+        <section id="yag-asitleri" class="scroll-mt-24 relative">
+            <div class="absolute -left-4 top-0 w-1 h-full bg-gradient-to-b from-orange-200 to-transparent hidden md:block rounded-full"></div>
+            <div class="mb-8">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+                    <span class="bg-orange-100 text-orange-600 w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-inner">2</span>
+                    Yağ Asitleri: Zincirin Halkaları
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Uzun karbon zincirlerinden oluşurlar. Karbonlar arasındaki bağ yapısı, yağın fiziksel halini belirler.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <!-- Doymuş -->
+                <div class="bg-orange-50 p-6 rounded-2xl border border-orange-200 hover:shadow-lg transition-shadow">
+                    <h3 class="text-xl font-bold text-orange-800 mb-2 flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-orange-500"></span> Doymuş Yağ Asitleri
+                    </h3>
+                    <p class="text-gray-700 mb-4 text-sm">
+                        Karbonlar arası <strong>tek bağ</strong> vardır. Zincir düzdür, bu yüzden moleküller birbirine sıkıca tutunur ve oda sıcaklığında <strong>katı</strong> olur.
+                    </p>
+                    <div class="bg-white p-3 rounded-lg border border-orange-100 text-center font-mono text-xs text-orange-400 overflow-x-auto">
+                        -C-C-C-C-C-C- (Düz Zincir)
+                    </div>
+                </div>
+
+                <!-- Doymamış -->
+                <div class="bg-teal-50 p-6 rounded-2xl border border-teal-200 hover:shadow-lg transition-shadow">
+                    <h3 class="text-xl font-bold text-teal-800 mb-2 flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-teal-500"></span> Doymamış Yağ Asitleri
+                    </h3>
+                    <p class="text-gray-700 mb-4 text-sm">
+                        Karbonlar arası en az bir <strong>çift bağ (C=C)</strong> vardır. Bu bağ zincirde bir "kırılma" (kink) yaratır. Moleküller sıkı paketlenemez, bu yüzden <strong>sıvı</strong> olur.
+                    </p>
+                    <div class="bg-white p-3 rounded-lg border border-teal-100 text-center font-mono text-xs text-teal-400 overflow-x-auto">
+                        -C-C=C-C-C- (Kırık Zincir)
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-4">
+                <ScientificSpotlight client:load title="Trans Yağlar & Hidrojenasyon" triggerText="Tehlikeli Dönüşüm: Trans Yağlar">
+                    <h4 class="font-bold text-indigo-700 mb-2">Doğaya Müdahale</h4>
+                    <p class="mb-3">
+                        Trans yağlar genellikle endüstriyel bir süreç olan <strong>hidrojenasyon</strong> ile üretilir. Sıvı bitkisel yağlara yüksek basınç altında hidrojen eklenerek, yapılarındaki çift bağlar yapay olarak "doyurulur" veya yapısal olarak değiştirilir.
+                    </p>
+                    <p class="mb-3">
+                        <strong>Neden yapılır?</strong> Yağın raf ömrünü uzatmak ve katılaştırmak (margarin gibi) için.
+                    </p>
+                    <p>
+                        <strong>Zararı nedir?</strong> Vücudumuz bu yapay "trans" bağları tanımakta zorlanır. Kötü kolesterolü (LDL) yükseltip iyi kolesterolü (HDL) düşürerek kalp-damar hastalıklarına yol açar.
+                    </p>
+                </ScientificSpotlight>
+
+                <ScientificSpotlight client:load title="Omega-3 ve Beyin" triggerText="Beyin Dostu: Omega Serisi">
+                    <p class="mb-3">
+                        Vücudumuzun üretemediği ve dışarıdan almak zorunda olduğu yağ asitlerine <strong>Esansiyel (Temel) Yağ Asitleri</strong> denir. Omega-3 ve Omega-6 bunlara örnektir.
+                    </p>
+                    <p>
+                        Özellikle <strong>Omega-3</strong>, beyin hücre zarlarının akışkanlığını artırır ve sinir iletimini destekler. Balık, ceviz ve keten tohumunda bolca bulunur. Eksikliği dikkat eksikliği ve öğrenme güçlüğü ile ilişkilendirilmiştir.
+                    </p>
+                </ScientificSpotlight>
+            </div>
+        </section>
+
+        <!-- Bölüm 3: Trigliseritler -->
+        <section id="trigliseritler" class="scroll-mt-24 relative">
+             <div class="absolute -left-4 top-0 w-1 h-full bg-gradient-to-b from-purple-200 to-transparent hidden md:block rounded-full"></div>
+            <div class="mb-8">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+                    <span class="bg-purple-100 text-purple-600 w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-inner">3</span>
+                    Trigliseritler: Doğanın Bataryaları
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Nötral yağlar olarak da bilinir. Hayvanlarda depo edilen temel yağ formudur.
+                </p>
+            </div>
+
+            <div class="bg-white p-8 rounded-3xl shadow-lg border border-purple-100 mb-8">
+                <h3 class="text-center text-purple-800 font-bold mb-6 tracking-wide">ESTERLEŞME TEPKİMESİ</h3>
+                <div class="overflow-x-auto text-center p-4 bg-purple-50 rounded-xl border border-purple-200 shadow-inner">
+                    <!-- LaTeX Equation -->
+                    <div class="text-lg md:text-2xl text-gray-800">
+                        {`$$ 3 \\text{ Yağ Asidi} + 1 \\text{ Gliserol} \\xrightarrow{\\text{Esterleşme}} 1 \\text{ Trigliserit} + 3 H_2O $$`}
+                    </div>
+                </div>
+                <p class="text-center text-sm text-gray-500 mt-4">
+                    Bu tepkime bir <strong>Dehidrasyon Sentezi</strong>dir. Her bir yağ asidi için bir ester bağı kurulur ve bir su molekülü açığa çıkar.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <ScientificSpotlight client:load title="Metabolik Su Kaynağı" triggerText="Çölün Sırrı: Metabolik Su">
+                    <p class="mb-3">
+                        Kutup ayıları, göçmen kuşlar ve develer hörgüçlerinde veya vücutlarında bol miktarda yağ depolar.
+                    </p>
+                    <p class="mb-3">
+                        Yağların oksijenli solunumla yıkımı sonucunda, karbonhidratlara göre çok daha fazla <strong>Metabolik Su</strong> açığa çıkar.
+                    </p>
+                    <p>
+                        Bu özellik, uzun göç yollarında veya kurak çöllerde hayvanların hem enerji hem de su ihtiyacını karşılamasını sağlayan mükemmel bir biyolojik adaptasyondur.
+                    </p>
+                </ScientificSpotlight>
+
+                <ScientificSpotlight client:load title="Isı Üretimi: Kahverengi Yağ" triggerText="Isıtıcı Doku: Kahverengi Yağ">
+                    <p class="mb-3">
+                        Vücudumuzda iki tip yağ dokusu vardır:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2 mb-3">
+                        <li><strong>Beyaz Yağ Dokusu:</strong> Enerji depolar ve yalıtım sağlar.</li>
+                        <li><strong>Kahverengi Yağ Dokusu:</strong> Bol miktarda mitokondri içerir (rengini buradan alır). Temel görevi depolamak değil, <strong>ısı üretmektir</strong>.</li>
+                    </ul>
+                    <p>
+                        Yeni doğan bebeklerde ve kış uykusuna yatan hayvanlarda vücut sıcaklığını korumak için bol miktarda kahverengi yağ bulunur.
+                    </p>
+                </ScientificSpotlight>
+            </div>
+        </section>
+
+        <!-- Bölüm 4: Fosfolipitler -->
+        <section id="fosfolipitler" class="scroll-mt-24 relative">
+            <div class="absolute -left-4 top-0 w-1 h-full bg-gradient-to-b from-teal-200 to-transparent hidden md:block rounded-full"></div>
+            <div class="mb-8">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+                    <span class="bg-teal-100 text-teal-600 w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-inner">4</span>
+                    Fosfolipitler: Yaşamın Sınırı
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Hücre zarının temel bileşenidir. "Çift başlı" (Amfipatik) yapıları sayesinde yaşamın suda dağılmasını önlerler.
+                </p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8 items-center mb-8">
+                <!-- Floating Animation Container -->
+                <div class="relative w-full md:w-1/2 h-64 bg-gradient-to-b from-blue-50 to-blue-100 rounded-3xl border border-blue-200 overflow-hidden shadow-inner flex items-center justify-center group">
+                    <div class="absolute top-4 text-xs font-bold text-blue-400 uppercase tracking-widest">Akıcı Mozaik Zar</div>
+                    
+                    <!-- Single Phospholipid for Demo -->
+                    <div class="floating-phospholipid flex flex-col items-center">
+                        <div class="w-12 h-12 rounded-full bg-teal-400 border-4 border-teal-600 shadow-md z-10 relative">
+                            <span class="absolute -right-24 top-2 text-xs text-teal-800 bg-white/80 px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">Hidrofilik Baş</span>
+                        </div>
+                        <div class="flex gap-2 -mt-1">
+                            <div class="w-2 h-20 bg-gray-400 rounded-b-full origin-top animate-wiggle"></div>
+                            <div class="w-2 h-20 bg-gray-400 rounded-b-full origin-top animate-wiggle-delayed flex flex-col">
+                                <span class="h-10 bg-gray-400 w-full block"></span>
+                                <span class="h-10 bg-gray-400 w-full block rotate-12 origin-top mt-1 rounded-b-full"></span> <!-- Kink representation -->
+                            </div>
+                        </div>
+                         <span class="absolute bottom-10 right-10 text-xs text-gray-600 bg-white/80 px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">Hidrofobik Kuyruklar</span>
+                    </div>
+
+                    <!-- Water Particles -->
+                    <div class="absolute inset-0 pointer-events-none">
+                        <div class="absolute top-10 left-10 w-2 h-2 bg-blue-300 rounded-full opacity-50 animate-pulse"></div>
+                        <div class="absolute bottom-20 right-20 w-3 h-3 bg-blue-300 rounded-full opacity-50 animate-pulse delay-75"></div>
+                    </div>
+                </div>
+
+                <div class="flex-1 space-y-6">
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-teal-100">
+                        <h4 class="font-bold text-teal-800 mb-2">Akıcı Mozaik Zar Modeli</h4>
+                        <p class="text-gray-600 text-sm">
+                            Fosfolipitler zar içinde sabit durmazlar. Sürekli titrerler, yer değiştirirler ve hatta bazen takla atarlar (flip-flop). Bu hareketlilik, hücre zarının "akıcı" olmasını sağlar.
+                        </p>
+                    </div>
+
+                    <ScientificSpotlight client:load title="Tıpta Devrim: Lipozomlar" triggerText="Tıp Dünyasında Fosfolipitler">
+                        <p class="mb-3">
+                            Fosfolipitler laboratuvar ortamında suya bırakıldığında kendiliğinden içi boş kürecikler oluşturur. Bunlara <strong>Lipozom</strong> denir.
+                        </p>
+                        <p class="mb-3">
+                            <strong>Modern Tıpta Kullanımı:</strong> Kanser ilaçları veya aşılar (örneğin bazı mRNA aşıları), bu lipozom küreciklerinin içine hapsedilir.
+                        </p>
+                        <p>
+                            Bu sayede ilaç, vücut içinde parçalanmadan doğrudan hedef hücreye kadar taşınabilir ve hücre zarı ile kaynaşarak içeriye güvenle bırakılır.
+                        </p>
+                    </ScientificSpotlight>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bölüm 5: Steroitler -->
+        <section id="steroitler" class="scroll-mt-24 relative mb-16">
+            <div class="absolute -left-4 top-0 w-1 h-full bg-gradient-to-b from-indigo-200 to-transparent hidden md:block rounded-full"></div>
+            <div class="mb-8">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+                    <span class="bg-indigo-100 text-indigo-600 w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-inner">5</span>
+                    Steroitler: Düzenleyici Halkalar
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Yağ asidi içermezler. Birbirine kaynaşmış <strong>4 karbon halkasından</strong> oluşan monomer yapılı lipitlerdir.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-indigo-100">
+                    <h3 class="text-xl font-bold text-indigo-700 mb-4">Temel Görevler</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <span class="text-2xl">🧱</span>
+                            <span class="text-gray-700 pt-1"><strong>Kolesterol:</strong> Hayvan hücre zarına sağlamlık ve esneklik katar. (Bitkilerde yoktur!)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-2xl">💊</span>
+                            <span class="text-gray-700 pt-1"><strong>Hormonlar:</strong> Östrojen ve Testosteron gibi eşey hormonlarının yapısına katılır.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-2xl">☀️</span>
+                            <span class="text-gray-700 pt-1"><strong>D Vitamini:</strong> Deri altında kolesterolden sentezlenir.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="flex items-center justify-center">
+                    <ScientificSpotlight client:load title="Kolesterol: Dost mu Düşman mı?" triggerText="Kolesterol Gerçeği">
+                        <p class="mb-3">
+                            Kolesterol genellikle "kötü çocuk" olarak bilinir ancak yaşam için hayati öneme sahiptir.
+                        </p>
+                        <ul class="list-disc pl-5 space-y-2 mb-3">
+                            <li>Hücre zarının dayanıklılığını artırır.</li>
+                            <li>Sinir hücrelerinde yalıtımı sağlar.</li>
+                            <li>Safra tuzlarının üretilmesini sağlayarak yağların sindirimine yardımcı olur.</li>
+                        </ul>
+                        <p class="font-bold text-red-600">
+                            Tehlike nerede?
+                        </p>
+                        <p>
+                            Kanda aşırı yükselmesi damar tıkanıklığına (ateroskleroz) yol açabilir. Önemli olan dengedir.
+                        </p>
+                    </ScientificSpotlight>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Closing: Quiz -->
+        <section id="laboratuvar" class="scroll-mt-24 pt-8 border-t-2 border-dashed border-gray-200">
+            <div class="text-center mb-10">
+                <span class="bg-indigo-100 text-indigo-800 px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wider mb-2 inline-block">İnteraktif Bölüm</span>
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-2">Doğru-Yanlış Laboratuvarı</h2>
+                <p class="text-gray-500">Bilgilerini test et, "Genç Biyokimyacı" rozetini kazan!</p>
+            </div>
+
+            <Quiz client:load />
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 text-gray-300 py-12 mt-16 text-center border-t border-gray-800">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-2xl mb-4">🧬</div>
+            <p class="mb-4 font-medium text-lg">9. Sınıf Biyoloji Öğrenme Modülü</p>
+            <p class="text-sm opacity-50 max-w-md mx-auto">
+                Bu modül, biyoloji eğitimini desteklemek amacıyla tasarlanmıştır. Görseller ve içerikler eğitim amaçlıdır.
+            </p>
+        </div>
+    </footer>
+</BiologyLayout>
+
+<style>
+    /* Custom Animations */
+    .floating-phospholipid {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-15px) rotate(2deg); }
+        100% { transform: translateY(0px) rotate(0deg); }
+    }
+
+    .animate-wiggle {
+        animation: wiggle 2s ease-in-out infinite;
+    }
+    .animate-wiggle-delayed {
+        animation: wiggle 2s ease-in-out infinite;
+        animation-delay: 0.5s;
+    }
+
+    @keyframes wiggle {
+        0%, 100% { transform: rotate(0deg); }
+        25% { transform: rotate(5deg); }
+        75% { transform: rotate(-5deg); }
+    }
+
+    /* Modal Animations (defined in global scope or handled by Tailwind if configured, adding here for safety) */
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes scaleUp {
+        from { transform: scale(0.95); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+    
+    :global(.animate-fade-in) {
+        animation: fadeIn 0.3s ease-out forwards;
+    }
+    :global(.animate-scale-up) {
+        animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Hide scrollbar for nav */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+</style>
